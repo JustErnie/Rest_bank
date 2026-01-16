@@ -16,11 +16,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class InMemoryCardService implements CardService{
+public class CardServiceImpl implements CardService{
 
     final CardRepository repository;
 
-    public InMemoryCardService(CardRepository repository) {
+    public CardServiceImpl(CardRepository repository) {
         this.repository = repository;
     }
 

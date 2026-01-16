@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: db/migration/v1/001_create_users_and_cards_tables.yaml
+

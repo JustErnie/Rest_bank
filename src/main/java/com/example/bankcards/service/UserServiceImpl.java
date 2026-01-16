@@ -11,11 +11,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class InMemoryUserService implements UserService{
+public class UserServiceImpl implements UserService{
 
     final UserRepository repository;
 
-    public InMemoryUserService(UserRepository repository) {
+    public UserServiceImpl(UserRepository repository) {
         this.repository = repository;
     }
 

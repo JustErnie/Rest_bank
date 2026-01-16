@@ -16,17 +16,17 @@ public class Card implements Serializable {
     private long id;
     @Column(name = "card_number", nullable = false)
     private String fullNumber;
-    @Column(name = "masked_card_number")
+    @Column(name = "masked_card_number", nullable = false)
     private String maskedNumber;
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "owner", nullable = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
     @Column(name = "expiry_date", nullable = false)
     private String expiryDate;
     @Enumerated(EnumType.STRING)
     @Column(name = "card_status", nullable = false)
     private CardStatus cardStatus;
-    @Column(name = "balance")
+    @Column(name = "balance", nullable = false)
     private BigDecimal balance;
 
     public Card() {

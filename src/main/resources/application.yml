@@ -6,12 +6,15 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     properties:
       hibernate:
         format_sql: true
         show_sql: true
     open-in-view: false
+
+  liquibase:
+    change-log: db/migration/db.changelog-master.yaml
 
 #
 # application.yml — главный конфигурационный файл Spring Boot.
