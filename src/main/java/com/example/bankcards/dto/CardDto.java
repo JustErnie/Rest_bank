@@ -13,7 +13,7 @@ public class CardDto {
     @JsonProperty("cardNumber")
     private final String cardNumber;
     @JsonProperty("owner")
-    private final User user;
+    private final long user;
     @JsonProperty("expiryDate")
     private final String expiryDate;
     @JsonProperty("cardStatus")
@@ -24,7 +24,7 @@ public class CardDto {
     @JsonCreator
     public CardDto(@JsonProperty("id") Long id,
                    @JsonProperty("cardNumber") String CardNumber,
-                   @JsonProperty("owner") User user,
+                   @JsonProperty("owner") long user,
                    @JsonProperty("expiryDate") String expiryDate,
                    @JsonProperty("cardStatus") CardStatus cardStatus,
                    @JsonProperty("balance") BigDecimal balance) {
@@ -44,7 +44,7 @@ public class CardDto {
         return cardNumber;
     }
 
-    public User getUser() {
+    public long getUser() {
         return user;
     }
 

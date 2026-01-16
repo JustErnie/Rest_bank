@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserMapper {
     public UserDto toDto(User user) {
-        return new UserDto(user.getId(), user.getName());
+        return new UserDto(user.getId(), user.getUsername());
     }
 
     public User toEntity(UserDto userDto){

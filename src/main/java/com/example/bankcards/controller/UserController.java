@@ -5,6 +5,7 @@ import com.example.bankcards.dto.UserUpdateDto;
 import com.example.bankcards.util.UserMapper;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.service.UserService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class UserController {
     @PostMapping
     public UserDto createUser(@RequestBody UserDto userDto) {
         User user = mapper.toEntity(userDto);
-        return mapper.toDto(service.createUser(user.getName()));
+        return mapper.toDto(service.createUser(user.getUsername()));
 
     }
 

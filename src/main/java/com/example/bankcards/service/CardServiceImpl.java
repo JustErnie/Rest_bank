@@ -7,6 +7,7 @@ import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.exception.ResourceNotFoundException;
 import com.example.bankcards.repository.CardRepository;
+import com.example.bankcards.util.AesEncryptionService;
 import com.example.bankcards.util.CardUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,8 +21,11 @@ public class CardServiceImpl implements CardService{
 
     final CardRepository repository;
 
-    public CardServiceImpl(CardRepository repository) {
+    AesEncryptionService encryptionService;
+
+    public CardServiceImpl(CardRepository repository, AesEncryptionService encryptionService) {
         this.repository = repository;
+        this.encryptionService = encryptionService;
     }
 
     @Override
@@ -38,12 +42,15 @@ public class CardServiceImpl implements CardService{
 
     @Override
     public Card createCard(Card card) {
-        Card cardToSave = new Card(
-                card.getFullNumber(),
-                card.getUser(),
-                card.getExpiryDate(),
-                card.getCardStatus(),
-                card.getBalance());
+        Card cardToSave = new Card();
+
+        cardToSave.setFullNumber(CardUtils.convertEncryptionResultToString(encryptionService.encrypt(CardUtils.validate(card.getFullNumber()))));
+        cardToSave.setMaskedNumber(CardUtils.maskNumber(card.getFullNumber()));
+        cardToSave.setUser(card.getUser());
+        cardToSave.setExpiryDate(card.getExpiryDate());
+        cardToSave.setCardStatus(card.getCardStatus());
+        cardToSave.setBalance(card.getBalance());
+
         repository.save(cardToSave);
         return cardToSave;
     }

@@ -1,5 +1,6 @@
 package com.example.bankcards.service;
 
+import com.example.bankcards.dto.RegisterRequest;
 import com.example.bankcards.dto.UserUpdateDto;
 import com.example.bankcards.entity.User;
 
@@ -12,5 +13,5 @@ public interface UserService {
     List<User> getAllUsers();
     User updateUser(long id, UserUpdateDto updateDto);
     void deleteUser(long id);
-
+    User registerUser(RegisterRequest registerRequest);
 }

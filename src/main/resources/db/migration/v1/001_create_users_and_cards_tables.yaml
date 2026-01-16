@@ -14,11 +14,16 @@ databaseChangeLog:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: name
+                  name: username
                   type: varchar(50)
                   constraints:
+                    unique: true
                     nullable: false
-
+              - column:
+                  name: password
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
         - createTable:
             tableName: cards
             columns:
@@ -44,6 +49,9 @@ databaseChangeLog:
                   type: bigint
                   constraints:
                     nullable: false
+                    foreignKeyName: fk_cards_user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
               - column:
                   name: expiry_date
                   type: varchar(255)
@@ -59,10 +67,25 @@ databaseChangeLog:
                   type: decimal(19, 2)
                   constraints:
                     nullable: false
-
-        - addForeignKeyConstraint:
-            baseColumnNames: user_id
-            baseTableName: cards
-            constraintName: fk_cards_user_id
-            referencedColumnNames: id
-            referencedTableName: users
+        - createTable:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_user_roles_user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    onDelete: CASCADE
+                    onUpdate: CASCADE
+              - column:
+                  name: roles
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+            constraints:
+              primaryKey:
+                columnNames: id, roles
+                constraintName: pk_user_roles

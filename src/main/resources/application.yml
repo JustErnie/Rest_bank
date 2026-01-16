@@ -3,7 +3,11 @@ spring:
     url: jdbc:postgresql://localhost:5432/Bank
     username: postgres
     password: 1234
-
+  security:
+    user:
+      name: admin
+      password: admin
+      roles: ADMIN
   jpa:
     hibernate:
       ddl-auto: validate
@@ -15,6 +19,13 @@ spring:
 
   liquibase:
     change-log: db/migration/db.changelog-master.yaml
+
+jwt:
+  secret: your-secret-key-change-this-in-production222 #TODO
+  expiration: 3600000
+encryption:
+  aes:
+    key: VRCDp86n5lxtJL/KGNWS/yqbIYWrnRt33M1SNWqU+VE=
 
 #
 # application.yml — главный конфигурационный файл Spring Boot.

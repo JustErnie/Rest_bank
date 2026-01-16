@@ -2,6 +2,7 @@ package com.example.bankcards.util;
 
 import com.example.bankcards.dto.CardDto;
 import com.example.bankcards.entity.Card;
+import com.example.bankcards.entity.User;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -10,7 +11,7 @@ public class CardMapper {
         return new CardDto(
                 card.getId(),
                 card.getMaskedNumber(),
-                card.getUser(),
+                card.getUser().getId(),
                 card.getExpiryDate(),
                 card.getCardStatus(),
                 card.getBalance()
@@ -20,7 +21,7 @@ public class CardMapper {
     public Card toEntity(CardDto cardDto){
         return new Card(
                 cardDto.getCardNumber(),
-                cardDto.getUser(),
+                new User(cardDto.getUser()),
                 cardDto.getExpiryDate(),
                 cardDto.getCardStatus(),
                 cardDto.getBalance()

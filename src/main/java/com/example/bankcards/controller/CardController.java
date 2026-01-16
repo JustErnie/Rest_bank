@@ -5,6 +5,7 @@ import com.example.bankcards.dto.CardUpdateDto;
 import com.example.bankcards.util.CardMapper;
 import com.example.bankcards.entity.Card;
 import com.example.bankcards.service.CardService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,22 +23,26 @@ public class CardController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public CardDto createCard(@RequestBody CardDto cardDto) {
         Card card = mapper.toEntity(cardDto);
         return mapper.toDto(service.createCard(card));
     }
 
-    @GetMapping()
+    @GetMapping("/all")
+    @PreAuthorize("hasRole('ADMIN')")
     public List<CardDto> getAllCards() {
         return service.getAllCards().stream().map(mapper::toDto).toList();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public CardDto getCard(@PathVariable("id") long id){
         return mapper.toDto(service.getCard(id));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public CardDto updateCard(
             @PathVariable("id") long id,
             @RequestBody CardUpdateDto updateDto){
@@ -45,7 +50,16 @@ public class CardController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteCard(@PathVariable("id") long id) {
         service.deleteCard(id);
+    }
+
+    @GetMapping
+    public List<CardDto> getAllMyCards(){
+        return null;
+    }
+    public void requestBlock(long id){
+
     }
 }
