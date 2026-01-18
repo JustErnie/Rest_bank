@@ -7,8 +7,11 @@ import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.exception.ResourceNotFoundException;
 import com.example.bankcards.repository.CardRepository;
+import com.example.bankcards.security.JwtTokenUtil;
 import com.example.bankcards.util.AesEncryptionService;
 import com.example.bankcards.util.CardUtils;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,9 +22,8 @@ import java.util.Optional;
 @Service
 public class CardServiceImpl implements CardService{
 
-    final CardRepository repository;
-
-    AesEncryptionService encryptionService;
+    private final CardRepository repository;
+    private final AesEncryptionService encryptionService;
 
     public CardServiceImpl(CardRepository repository, AesEncryptionService encryptionService) {
         this.repository = repository;
@@ -67,11 +69,31 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
+    public List<Card> getAllCardsByUserId(long id){
+        return repository.findAllByUser(new User(id));
+    }
+
+    @Override
+    public List<Card> getAllMyCards(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String name = authentication.getName();
+        return repository.findByUsername(name);
+    }
+
+    @Override
+    public String getCardNumber(long id) {
+        Optional<Card> card = repository.findById(id);
+        card.orElseThrow(() -> new ResourceNotFoundException("Card not found"));
+        String number = card.get().getFullNumber();
+        return encryptionService.decrypt(CardUtils.convertStringToEncryptionResult(number));
+    }
+
+    @Override
     @Transactional
     public Card updateCard(long id, CardUpdateDto cardDto) {
         Card card = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Card not found"));
         cardDto.getCardNumber().ifPresent(cardNumber -> {
-            card.setFullNumber(cardNumber);
+            card.setFullNumber(CardUtils.convertEncryptionResultToString(encryptionService.encrypt(CardUtils.validate(cardNumber))));
             card.setMaskedNumber(CardUtils.maskNumber(cardNumber));
         });
         cardDto.getUser().ifPresent(card::setUser);

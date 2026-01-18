@@ -41,6 +41,24 @@ public class CardController {
         return mapper.toDto(service.getCard(id));
     }
 
+    @GetMapping
+    public List<CardDto> getAllMyCards(){
+        return service.getAllMyCards().stream().map(mapper::toDto).toList();
+    }
+
+    @GetMapping(params = "id")
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<CardDto> getAllCardsByUserId(
+            @RequestParam(name = "id") long id){
+        return service.getAllCardsByUserId(id).stream().map(mapper::toDto).toList();
+    }
+
+    @GetMapping("/{id}/pan")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String getFullCardNumberById(@PathVariable("id") long id) {
+        return service.getCardNumber(id);
+    }
+
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public CardDto updateCard(
@@ -55,11 +73,7 @@ public class CardController {
         service.deleteCard(id);
     }
 
-    @GetMapping
-    public List<CardDto> getAllMyCards(){
-        return null;
-    }
-    public void requestBlock(long id){
-
+    public void blockMyCard(long id){
+        //TODO
     }
 }
