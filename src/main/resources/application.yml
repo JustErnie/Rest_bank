@@ -1,8 +1,11 @@
+server:
+  port: ${APP_PORT:8080}
+
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/Bank
-    username: postgres
-    password: 1234
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/Bank}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:1234}
   security:
     user:
       name: admin
@@ -14,18 +17,21 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        show_sql: true
+        show_sql: false
     open-in-view: false
+  transaction:
+    default-timeout: 30s
+    rollback-on-commit-failure: true
 
   liquibase:
     change-log: db/migration/db.changelog-master.yaml
 
 jwt:
-  secret: your-secret-key-change-this-in-production222 #TODO
+  secret: ${JWT_SECRET_KEY:my-very-secret-jwt-key}
   expiration: 3600000
 encryption:
   aes:
-    key: VRCDp86n5lxtJL/KGNWS/yqbIYWrnRt33M1SNWqU+VE=
+    key: ${AES256_ENCRYPTION_KEY:VRCDp86n5lxtJL/KGNWS/yqbIYWrnRt33M1SNWqU+VE=}
 
 #
 # application.yml — главный конфигурационный файл Spring Boot.

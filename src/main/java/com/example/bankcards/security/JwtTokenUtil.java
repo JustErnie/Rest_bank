@@ -31,9 +31,6 @@ public class JwtTokenUtil {
         return Algorithm.HMAC256(secret.getBytes());
     }
 
-    /**
-     * Генерация токена (аналог generateToken в jjwt)
-     */
     public String generateToken(UserDetails userDetails) {
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
@@ -43,13 +40,10 @@ public class JwtTokenUtil {
                 .withSubject(userDetails.getUsername())
                 .withIssuedAt(new Date())
                 .withExpiresAt(new Date(System.currentTimeMillis() + expiration))
-                .withClaim("roles", roles)  // Кастомный claim
+                .withClaim("roles", roles)
                 .sign(getAlgorithm());
     }
 
-    /**
-     * Валидация токена (аналог validateToken)
-     */
     public boolean validateToken(String token, UserDetails userDetails) {
         try {
             DecodedJWT decodedJWT = verifyToken(token);
@@ -60,32 +54,20 @@ public class JwtTokenUtil {
         }
     }
 
-    /**
-     * Извлечение username (аналог extractUsername)
-     */
     public String extractUsername(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getSubject();
     }
 
-    /**
-     * Извлечение expiration date (аналог extractExpiration)
-     */
     public Date extractExpiration(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getExpiresAt();
     }
 
-    /**
-     * Извлечение всех claims (аналог extractAllClaims)
-     */
     public DecodedJWT extractAllClaims(String token) {
         return verifyToken(token);
     }
 
-    /**
-     * Извлечение кастомного claim
-     */
     public List<String> extractRoles(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         Claim rolesClaim = decodedJWT.getClaim("roles");
@@ -97,9 +79,6 @@ public class JwtTokenUtil {
         return rolesClaim.asList(String.class);
     }
 
-    /**
-     * Проверка истечения срока (аналог isTokenExpired)
-     */
     public boolean isTokenExpired(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getExpiresAt().before(new Date());
@@ -109,41 +88,26 @@ public class JwtTokenUtil {
         return decodedJWT.getExpiresAt().before(new Date());
     }
 
-    /**
-     * Верификация токена (парсинг + проверка подписи)
-     */
     private DecodedJWT verifyToken(String token) {
         JWTVerifier verifier = JWT.require(getAlgorithm()).build();
-        return verifier.verify(token);  // Проверяет подпись и срок действия
+        return verifier.verify(token);
     }
 
-    /**
-     * Универсальный метод извлечения claim (аналог extractClaim)
-     */
     public <T> T extractClaim(String token, Function<DecodedJWT, T> claimsResolver) {
         DecodedJWT decodedJWT = verifyToken(token);
         return claimsResolver.apply(decodedJWT);
     }
 
-    /**
-     * Получение конкретного claim по имени
-     */
     public Claim getClaim(String token, String claimName) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getClaim(claimName);
     }
 
-    /**
-     * Получение всех claims как Map
-     */
     public Map<String, Claim> getAllClaimsAsMap(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getClaims();
     }
 
-    /**
-     * Генерация токена с дополнительными claims
-     */
     public String generateTokenWithClaims(String username, Map<String, Object> additionalClaims) {
         JWT.create()
                 .withSubject(username)
@@ -151,13 +115,11 @@ public class JwtTokenUtil {
                 .withExpiresAt(new Date(System.currentTimeMillis() + expiration))
                 .withClaim("username", username);
 
-        // Динамическое добавление claims
         com.auth0.jwt.JWTCreator.Builder jwtBuilder = JWT.create()
                 .withSubject(username)
                 .withIssuedAt(new Date())
                 .withExpiresAt(new Date(System.currentTimeMillis() + expiration));
 
-        // Добавляем все кастомные claims
         for (Map.Entry<String, Object> entry : additionalClaims.entrySet()) {
             Object value = entry.getValue();
 
@@ -187,25 +149,16 @@ public class JwtTokenUtil {
         return jwtBuilder.sign(getAlgorithm());
     }
 
-    /**
-     * Проверка наличия конкретной роли
-     */
     public boolean hasRole(String token, String role) {
         List<String> roles = extractRoles(token);
         return roles.contains(role);
     }
 
-    /**
-     * Получение issuer
-     */
     public String getIssuer(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getIssuer();
     }
 
-    /**
-     * Получение времени создания токена
-     */
     public Date getIssuedAt(String token) {
         DecodedJWT decodedJWT = verifyToken(token);
         return decodedJWT.getIssuedAt();

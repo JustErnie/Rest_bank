@@ -2,11 +2,8 @@ package com.example.bankcards.util;
 
 import com.example.bankcards.dto.EncryptionResult;
 import com.example.bankcards.exception.CryptoException;
-import jakarta.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
@@ -21,10 +18,6 @@ public class AesEncryptionService {
     public static final String TRANSFORMATION = "AES/GCM/NoPadding";
     public static final int TAG_LENGTH = 128;
     private final SecretKey secretKey;
-
-//    @Value("${encryption.aes.key}")
-//    private String base64Key;
-
 
     public AesEncryptionService(@Value("${encryption.aes.key}") String base64Key) {
         byte[] keyBytes = Base64.getDecoder().decode(base64Key);

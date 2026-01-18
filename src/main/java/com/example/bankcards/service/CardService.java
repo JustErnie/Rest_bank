@@ -33,7 +33,7 @@ public interface CardService {
     Card activateCard(long id);
 
 
-    void requestBlockCard();
+    void blockMyCard();
 
     double getBalance(long id);
 

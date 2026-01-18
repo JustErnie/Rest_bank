@@ -7,7 +7,6 @@ import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.exception.ResourceNotFoundException;
 import com.example.bankcards.repository.CardRepository;
-import com.example.bankcards.security.JwtTokenUtil;
 import com.example.bankcards.util.AesEncryptionService;
 import com.example.bankcards.util.CardUtils;
 import org.springframework.security.core.Authentication;
@@ -31,6 +30,7 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
+    @Transactional
     public Card createCard(String fullNumber, User owner, String expiryDate, CardStatus status, BigDecimal balance) {
         Card card = new Card(
                 fullNumber,
@@ -43,6 +43,7 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
+    @Transactional
     public Card createCard(Card card) {
         Card cardToSave = new Card();
 
@@ -58,22 +59,26 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Card getCard(long id) {
         Optional<Card> optionalCard = repository.findById(id);
         return optionalCard.orElseThrow(() -> new ResourceNotFoundException("Card not found"));
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Card> getAllCards() {
         return repository.findAll();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Card> getAllCardsByUserId(long id){
         return repository.findAllByUser(new User(id));
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Card> getAllMyCards(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String name = authentication.getName();
@@ -81,6 +86,7 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public String getCardNumber(long id) {
         Optional<Card> card = repository.findById(id);
         card.orElseThrow(() -> new ResourceNotFoundException("Card not found"));
@@ -105,6 +111,7 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
+    @Transactional
     public void deleteCard(long id) {
         repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Car not found"));
         repository.deleteById(id);
@@ -131,7 +138,8 @@ public class CardServiceImpl implements CardService{
     }
 
     @Override
-    public void requestBlockCard() {
+    @Transactional
+    public void blockMyCard() {
         //TODO
     }
 
