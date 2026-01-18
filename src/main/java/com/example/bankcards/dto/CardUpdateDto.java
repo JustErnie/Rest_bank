@@ -3,21 +3,35 @@ package com.example.bankcards.dto;
 import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.User;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
 import java.util.Optional;
 
+@Schema(description = "Запрос на обновление данных карты")
 public class CardUpdateDto {
+
+    @Schema(description = "ID карты")
     @JsonProperty("id")
     private Long id;
+
+    @Schema(description = "Номер карты")
     @JsonProperty("cardNumber")
     private String cardNumber;
+
+    @Schema(description = "Пользователь")
     @JsonProperty("owner")
     private User user;
+
+    @Schema(description = "Дата оканчания действия карты")
     @JsonProperty("expiryDate")
     private String expiryDate;
+
+    @Schema(description = "Статус карты")
     @JsonProperty("cardStatus")
     private CardStatus cardStatus;
+
+    @Schema(description = "Баланс карты")
     @JsonProperty("balance")
     private BigDecimal balance;
 

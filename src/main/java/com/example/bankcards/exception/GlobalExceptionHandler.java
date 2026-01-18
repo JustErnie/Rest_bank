@@ -15,6 +15,12 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("NOT_FOUND", ex.getMessage(), request.getRequestURI());
     }
 
+    @ExceptionHandler(NameAlreadyTakenException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleNameAlreadyTakenException(NameAlreadyTakenException ex, HttpServletRequest request) {
+        return new ErrorResponse("CONFLICT", "Name already taken", request.getRequestURI());
+    }
+
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleAllUncaught(Exception ex, HttpServletRequest request) {

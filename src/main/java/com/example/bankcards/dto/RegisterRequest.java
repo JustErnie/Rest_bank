@@ -1,11 +1,16 @@
 package com.example.bankcards.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
-
+@Schema(description = "Запрос на регистрацию")
 public class RegisterRequest {
+
+    @Schema(description = "Имя пользователя")
     @JsonProperty("username")
     private String username;
+
+    @Schema(description = "Пароль пользователя")
     @JsonProperty("password")
     private String password;
 

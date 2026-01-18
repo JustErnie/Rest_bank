@@ -4,6 +4,7 @@ import com.example.bankcards.dto.RegisterRequest;
 import com.example.bankcards.dto.UserUpdateDto;
 import com.example.bankcards.entity.Role;
 import com.example.bankcards.entity.User;
+import com.example.bankcards.exception.NameAlreadyTakenException;
 import com.example.bankcards.exception.ResourceNotFoundException;
 import com.example.bankcards.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -58,6 +59,9 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public User registerUser(RegisterRequest registerRequest) {
+        if (repository.findUserByUsername(registerRequest.getUsername()).isPresent()){
+            throw new NameAlreadyTakenException("Имя уже занято");
+        }
         User user = new User();
         user.setUsername(registerRequest.getUsername());
         user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));

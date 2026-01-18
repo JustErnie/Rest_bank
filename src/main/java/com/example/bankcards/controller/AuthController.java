@@ -6,6 +6,8 @@ import com.example.bankcards.dto.RegisterRequest;
 import com.example.bankcards.security.JwtTokenUtil;
 import com.example.bankcards.security.UserDetailsServiceImpl;
 import com.example.bankcards.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
+@Tag(name = "Authorization Controller", description = "Операции авторизации")
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
@@ -32,6 +35,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @Operation(summary = "Авторизация пользователя по логину и паролю",
+            description = "В случае успешной авторизации пользователь получает JWT-токен")
     public ResponseEntity<?> login(@RequestBody AuthRequest authRequest) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -49,6 +54,8 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @Operation(summary = "Регистрирует пользователя по предоставленному логину и паролю",
+            description = "Пользоввателю выыдаётся роль USER")
     public ResponseEntity<?> register(@RequestBody RegisterRequest registerRequest) {
         userService.registerUser(registerRequest);
         return ResponseEntity.ok("User registered successfully");

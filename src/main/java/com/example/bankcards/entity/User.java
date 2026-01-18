@@ -1,5 +1,6 @@
 package com.example.bankcards.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
@@ -8,17 +9,21 @@ import java.util.Set;
 @Entity
 @Table(name = "users")
 public class User implements Serializable {
+    @Schema(description = "Уникальный идентификатор пользователя", example = "123")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
 
+    @Schema(description = "Уникальный имя пользователя", example = "Ernie")
     @Column(name = "username", unique = true)
     private String username;
 
+    @Schema(description = "Пароль пользователя", example = "admin")
     @Column(name = "password")
     private String password;
 
+    @Schema(description = "Список ролей пользователя", example = "ADMIN, USER")
     @ElementCollection(targetClass = Role.class, fetch = FetchType.EAGER)
     @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "id"))
     @Enumerated(EnumType.STRING)

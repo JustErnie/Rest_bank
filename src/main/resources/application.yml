@@ -33,6 +33,17 @@ encryption:
   aes:
     key: ${AES256_ENCRYPTION_KEY:VRCDp86n5lxtJL/KGNWS/yqbIYWrnRt33M1SNWqU+VE=}
 
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
+    display-request-duration: true
+
+
 #
 # application.yml — главный конфигурационный файл Spring Boot.
 
@@ -41,3 +52,10 @@ encryption:
 #  - Указать порт приложения.
 #  - Настроить параметры безопасности и JWT.
 #  - Включить Swagger UI.
+
+#Docker +
+#Swagger
+#Переводы
+#Пагинация
+#Валидация и сообщения об ошибках +-
+#Тесты xD

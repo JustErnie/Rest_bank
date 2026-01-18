@@ -4,20 +4,34 @@ import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.User;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
 
+@Schema(description = "DTO представвляющий карту")
 public class CardDto {
+
+    @Schema(description = "ID карты")
     @JsonProperty("id")
     private final Long id;
+
+    @Schema(description = "Номер карты")
     @JsonProperty("cardNumber")
     private final String cardNumber;
+
+    @Schema(description = "Пользовватель")
     @JsonProperty("owner")
     private final long user;
+
+    @Schema(description = "Дата окончания действия карты")
     @JsonProperty("expiryDate")
     private final String expiryDate;
+
+    @Schema(description = "Статус карты")
     @JsonProperty("cardStatus")
     private final CardStatus cardStatus;
+
+    @Schema(description = "Баланс карты")
     @JsonProperty("balance")
     private final BigDecimal balance;
 
