@@ -7,7 +7,8 @@ import com.example.bankcards.entity.User;
 import com.example.bankcards.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,8 +36,8 @@ public class UserController {
 
     @GetMapping
     @Operation(summary = "ѕолучить список всех пользователей")
-    public List<UserDto> getAllUsers(){
-        return service.getAllUsers().stream().map(mapper::toDto).toList();
+    public Page<UserDto> getAllUsers(Pageable pageable){
+        return service.getAllUsers(pageable).map(mapper::toDto);
     }
 
     @GetMapping("/{id}")

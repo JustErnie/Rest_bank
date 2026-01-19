@@ -9,6 +9,8 @@ import com.example.bankcards.exception.ResourceNotFoundException;
 import com.example.bankcards.repository.CardRepository;
 import com.example.bankcards.util.AesEncryptionService;
 import com.example.bankcards.util.CardUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -67,22 +69,22 @@ public class CardServiceImpl implements CardService{
 
     @Override
     @Transactional(readOnly = true)
-    public List<Card> getAllCards() {
-        return repository.findAll();
+    public Page<Card> getAllCards(Pageable pageable) {
+        return repository.findAll(pageable);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Card> getAllCardsByUserId(long id){
-        return repository.findAllByUser(new User(id));
+    public Page<Card> getAllCardsByUserId(long id, Pageable pageable){
+        return repository.findAllByUser(new User(id), pageable);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<Card> getAllMyCards(){
+    public Page<Card> getAllMyCards(Pageable pageable){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String name = authentication.getName();
-        return repository.findByUsername(name);
+        return repository.findByUsername(name, pageable);
     }
 
     @Override

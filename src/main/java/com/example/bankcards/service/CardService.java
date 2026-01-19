@@ -4,6 +4,9 @@ import com.example.bankcards.dto.CardUpdateDto;
 import com.example.bankcards.entity.Card;
 import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -16,11 +19,12 @@ public interface CardService {
 
     Card getCard(long id);
 
-    List<Card> getAllCards();
+    @Transactional(readOnly = true)
+    Page<Card> getAllCards(Pageable pageable);
 
-    List<Card> getAllCardsByUserId(long id);
+    Page<Card> getAllCardsByUserId(long id, Pageable pageable);
 
-    List<Card> getAllMyCards();
+    Page<Card> getAllMyCards(Pageable pageable);
 
     String getCardNumber(long id);
 

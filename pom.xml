@@ -84,12 +84,6 @@
             <version>4.5.0</version>
             <scope>compile</scope>
         </dependency>
-        <dependency>
-<!--            TODO-->
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jsr310</artifactId>
-            <version>2.15.4</version>
-        </dependency>
     </dependencies>
 
     <build>
