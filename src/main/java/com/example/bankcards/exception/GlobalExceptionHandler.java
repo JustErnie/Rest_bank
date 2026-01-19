@@ -18,12 +18,25 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NameAlreadyTakenException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleNameAlreadyTakenException(NameAlreadyTakenException ex, HttpServletRequest request) {
-        return new ErrorResponse("CONFLICT", "Name already taken", request.getRequestURI());
+        return new ErrorResponse("CONFLICT", ex.getMessage(), request.getRequestURI());
     }
 
-    @ExceptionHandler(Exception.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleAllUncaught(Exception ex, HttpServletRequest request) {
-        return new ErrorResponse("INTERNAL_ERROR", "An unexpected error occurred", request.getRequestURI());
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
+    public ErrorResponse handleNotEnoughMoneyException(NotEnoughMoneyException ex, HttpServletRequest request) {
+        return new ErrorResponse("UNPROCESSABLE_CONTENT", ex.getMessage(), request.getRequestURI());
     }
+
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorResponse handleIllegalAccessException(IllegalAccessException ex, HttpServletRequest request) {
+        return new ErrorResponse("FORBIDDEN", "Access denied: " + ex.getMessage(), request.getRequestURI());
+    }
+
+//    @ExceptionHandler(Exception.class)
+//    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+//    public ErrorResponse handleAllUncaught(Exception ex, HttpServletRequest request) {
+//        return new ErrorResponse("INTERNAL_ERROR", "An unexpected error occurred", request.getRequestURI());
+//    }
 }

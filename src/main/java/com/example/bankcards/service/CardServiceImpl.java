@@ -121,40 +121,13 @@ public class CardServiceImpl implements CardService{
 
     @Override
     @Transactional
-    public Card blockCard(long id) {
-        Optional<Card> optionalCard = repository.findById(id);
-        optionalCard.orElseThrow(() -> new ResourceNotFoundException("Card not found"));
-        Card card = optionalCard.get();
+    public void blockMyCard(long id) throws IllegalAccessException {
+        Card card = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Card not found"));
+        String name = SecurityContextHolder.getContext().getAuthentication().getName();
+        if (!card.getUser().getUsername().equals(name)) {
+            throw new IllegalAccessException("You dont have access to this card");
+        }
         card.setCardStatus(CardStatus.BLOCKED);
-        return card;
-    }
-
-    @Override
-    @Transactional
-    public Card activateCard(long id) {
-        Optional<Card> optionalCard = repository.findById(id);
-        optionalCard.orElseThrow(() -> new ResourceNotFoundException("Card not found"));
-        Card card = optionalCard.get();
-        card.setCardStatus(CardStatus.ACTIVE);
-        return card;
-    }
-
-    @Override
-    @Transactional
-    public void blockMyCard() {
-        //TODO
-    }
-
-    @Override
-    public double getBalance(long id) {
-        Optional<Card> optionalCard = repository.findById(id);
-        optionalCard.orElseThrow(() -> new ResourceNotFoundException("Card not found"));
-        return optionalCard.get().getBalance().doubleValue();
-    }
-
-    @Override
-    @Transactional
-    public void transfer(long id1, long id2) {
-        //TODO
+        repository.save(card);
     }
 }

@@ -32,15 +32,5 @@ public interface CardService {
 
     void deleteCard(long id);
 
-    Card blockCard(long id);
-
-    Card activateCard(long id);
-
-
-    void blockMyCard();
-
-    double getBalance(long id);
-
-    void transfer(long id1, long id2);
-
+    void blockMyCard(long id) throws IllegalAccessException;
 }

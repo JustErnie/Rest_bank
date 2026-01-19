@@ -2,6 +2,7 @@ package com.example.bankcards.controller;
 
 import com.example.bankcards.dto.CardDto;
 import com.example.bankcards.dto.CardUpdateDto;
+import com.example.bankcards.service.OperationsService;
 import com.example.bankcards.util.CardMapper;
 import com.example.bankcards.entity.Card;
 import com.example.bankcards.service.CardService;
@@ -10,10 +11,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/cards")
@@ -22,11 +22,13 @@ public class CardController {
 
     public static final int DEFAULT_PAGE_SIZE = 5;
     private static final String DEFAULT_PAGE_SORT = "id";
-    private final CardService service;
+    private final CardService cardService;
+    private final OperationsService operationsService;
     private final CardMapper mapper;
 
-    public CardController(CardService service, CardMapper mapper) {
-        this.service = service;
+    public CardController(CardService cardService, OperationsService operationsService, CardMapper mapper) {
+        this.cardService = cardService;
+        this.operationsService = operationsService;
         this.mapper = mapper;
     }
 
@@ -35,7 +37,7 @@ public class CardController {
     @Operation(summary = "Создаёт новую карту")
     public CardDto createCard(@RequestBody CardDto cardDto) {
         Card card = mapper.toEntity(cardDto);
-        return mapper.toDto(service.createCard(card));
+        return mapper.toDto(cardService.createCard(card));
     }
 
     @GetMapping("/all")
@@ -43,14 +45,14 @@ public class CardController {
     @PreAuthorize("hasRole('ADMIN')")
     public Page<CardDto> getAllCards(
             @PageableDefault(size = DEFAULT_PAGE_SIZE, sort = DEFAULT_PAGE_SORT) Pageable pageable) {
-        return service.getAllCards(pageable).map(mapper::toDto);
+        return cardService.getAllCards(pageable).map(mapper::toDto);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Получить карту по ID")
     @PreAuthorize("hasRole('ADMIN')")
     public CardDto getCard(@PathVariable("id") long id){
-        return mapper.toDto(service.getCard(id));
+        return mapper.toDto(cardService.getCard(id));
     }
 
     @GetMapping
@@ -58,7 +60,7 @@ public class CardController {
             description = "Доступно для обычных пользователей (USER)")
     public Page<CardDto> getAllMyCards(
             @PageableDefault(size = DEFAULT_PAGE_SIZE, sort = DEFAULT_PAGE_SORT) Pageable pageable){
-        return service.getAllMyCards(pageable).map(mapper::toDto);
+        return cardService.getAllMyCards(pageable).map(mapper::toDto);
     }
 
     @GetMapping(params = "id")
@@ -67,14 +69,14 @@ public class CardController {
     public Page<CardDto> getAllCardsByUserId(
             @RequestParam(name = "id") long id,
             @PageableDefault(size = DEFAULT_PAGE_SIZE, sort = DEFAULT_PAGE_SORT) Pageable pageable){
-        return service.getAllCardsByUserId(id, pageable).map(mapper::toDto);
+        return cardService.getAllCardsByUserId(id, pageable).map(mapper::toDto);
     }
 
     @GetMapping("/{id}/pan")
     @Operation(summary = "Получить немаскированный, нешифровванный номер карты её ID")
     @PreAuthorize("hasRole('ADMIN')")
     public String getFullCardNumberById(@PathVariable("id") long id) {
-        return service.getCardNumber(id);
+        return cardService.getCardNumber(id);
     }
 
     @PutMapping("/{id}")
@@ -83,17 +85,35 @@ public class CardController {
     public CardDto updateCard(
             @PathVariable("id") long id,
             @RequestBody CardUpdateDto updateDto){
-        return mapper.toDto(service.updateCard(id, updateDto));
+        return mapper.toDto(cardService.updateCard(id, updateDto));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Удалить карту")
     public void deleteCard(@PathVariable("id") long id) {
-        service.deleteCard(id);
+        cardService.deleteCard(id);
     }
 
-    public void blockMyCard(long id){
-        //TODO
+    @PutMapping("/block/{id}")
+    @Operation(summary = "Заблокировать карту", description = "Доступно для обычных пользователей (USER)")
+    public ResponseEntity<?> blockMyCard(@PathVariable("id") long id) throws IllegalAccessException {
+        cardService.blockMyCard(id);
+        return ResponseEntity.ok("Card blocked");
+    }
+
+    @GetMapping("/{id}/balance")
+    @Operation(summary = "Получить баланс одной из своих карт", description = "Доступно для обычных пользователей (USER)")
+    public double getBalance(@PathVariable("id") long id) throws IllegalAccessException {
+        return operationsService.getBalance(id).doubleValue();
+    }
+
+    @PutMapping("/transfer")
+    @Operation(summary = "Перевести сумму между своими картами", description = "Доступно для обычных пользователей (USER)")
+    public ResponseEntity<?> transfer(@RequestParam("from") long idFrom,
+                                      @RequestParam("to") long idTo,
+                                      @RequestParam("amount") double amount) {
+        operationsService.transfer(idFrom, idTo, amount);
+        return ResponseEntity.ok("Transfer complete");
     }
 }
